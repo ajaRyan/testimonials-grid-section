@@ -1,0 +1,210 @@
+:root {
+
+    /* ### Primary */
+
+    --Purple50: hsl(260, 100%, 95%);
+    --Purple300: hsl(264, 82%, 80%);
+    --Purple500: hsl(263, 55%, 52%);
+
+    /* ### Neutral */
+
+    --White: hsl(0, 0%, 100%);
+    --Grey100: hsl(214, 17%, 92%);
+    --Grey200: hsl(0, 0%, 81%);
+    --Grey400: hsl(224, 10%, 45%);
+    --Grey500: hsl(217, 19%, 35%);
+    --Darkblue: hsl(219, 29%, 14%);
+    --Black: hsl(0, 0%, 7%);
+
+    --font-family: "Barlow-Semi-Condensed", sans-serif;
+
+    --spacing1: 0.5rem;
+    --spacing2: 1rem;
+    --spacing3: 2rem;
+    --spacing4: 4rem;
+    --spacing5: 8rem;
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+p,
+blockquote,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    overflow-wrap: break-word;
+    font-family: var(--font-family);
+    line-height: 1.8rem;
+    font-size: 0, 8125rem;
+
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    text-wrap: balance;
+}
+
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+
+}
+
+body {
+    background-color: var(--Grey100);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+
+}
+
+main {
+
+    width: 100%;
+    max-width: 100rem;
+    height: 50rem;
+    margin-block: auto;
+    display: grid;
+    grid-template-rows: minmax(8rem, auto);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    grid-template-areas:
+        "daniel daniel jonathan kira"
+        "daniel daniel jonathan kira"
+        "jennet patrik patrik kira"
+        "jennet patrik patrik kira";
+    gap: var(--spacing3);
+    border-radius: var(--spacing2);
+}
+
+.card {
+    color: var(--White);
+    padding: calc(var(--spacing1) + var(--spacing3));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    border-radius: var(--spacing2);
+}
+
+/* .width {
+    aspect-ratio: 16/9;
+}
+
+.block {
+    aspect-ratio: 4/5;
+}
+
+.height {
+    aspect-ratio: 9/16;
+} */
+
+.caption {
+    margin-block: auto;
+    font-weight: 600;
+}
+
+blockquote {
+    font-weight: lighter;
+    color: var(--Grey200);
+}
+
+.purple {
+    grid-area: daniel;
+    background-color: var(--Purple500);
+}
+
+.grey {
+    grid-area: jonathan;
+    background-color: var(--Grey500);
+}
+
+.white1 {
+    grid-area: jennet;
+    background-color: var(--White);
+    color: var(--Grey500);
+}
+
+.white1>blockquote {
+    color: var(--Grey400);
+}
+
+.black {
+    grid-area: patrik;
+    background-color: var(--Black);
+    color: var(--Grey200);
+}
+
+.black>blockquote {
+    color: var(--Grey200);
+}
+
+.white2 {
+    grid-area: kira;
+    color: var(--Grey500);
+    background-color: var(--White);
+
+}
+
+.white2>blockquote {
+    color: var(--Grey400);
+}
+
+blockquote {
+    font-weight: 600;
+}
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing3);
+}
+
+.user>img {
+    border-radius: 50%;
+}
+
+@media (width<1000px) {
+    main {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-areas:
+            " daniel jonathan kira"
+            "daniel jonathan kira"
+            "jennet   .  patrik"
+            "jennet   . patrik";
+        padding: var(--spacing2);
+        grid-template-rows: auto;
+    }
+
+    .caption {
+        margin-block: 0;
+    }
+}
+
+@media (width<750px) {
+    main {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        grid-template-areas:
+            "daniel"
+            "jonathan"
+            "jennet"
+            "patrik"
+            "kira";
+    }
+}
